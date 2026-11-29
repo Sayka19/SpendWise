@@ -1,6 +1,6 @@
 # SpendWise
 
-An AI-assisted personal finance manager for Bangladesh. Users record income and expenses, set monthly budgets and savings goals, and see dashboards, reports, a next-month spending forecast and personalised insights. All amounts are in Bangladeshi Taka (BDT). Built for East West University, CSE479 Web Programming (group *Reactors*).
+An AI-assisted personal finance manager for Bangladesh. Users record income and expenses, set monthly budgets and savings goals, and see dashboards, reports, a next-month spending forecast and personalised insights. All amounts are in Bangladeshi Taka (BDT). 
 
 ## Features
 
