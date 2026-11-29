@@ -1,0 +1,24 @@
+# ---- Secrets and local settings: never commit these ----
+config/mail.local.php
+.env
+.env.*
+ml/service_token.txt
+
+# ---- Real data: backups and database dumps (database/install.sql is the only SQL file that belongs in the repo) ----
+database/backups/*
+!database/backups/.htaccess
+*.sql
+!database/install.sql
+
+# ---- Build output and caches ----
+__pycache__/
+*.pyc
+ml/candidate_models/
+*.log
+*.bak
+
+# ---- Editor / OS files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

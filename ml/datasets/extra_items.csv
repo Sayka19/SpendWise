@@ -1,0 +1,369 @@
+item,category
+breakfast,Food
+lunch,Food
+dinner,Food
+biryani,Food
+kacchi biryani,Food
+tehari,Food
+khichuri,Food
+burger,Food
+pizza,Food
+shawarma,Food
+fuchka,Food
+chotpoti,Food
+tea,Food
+coffee,Food
+snacks,Food
+groceries,Food
+vegetables,Food
+fish,Food
+chicken,Food
+beef,Food
+rice 25kg,Food
+dal,Food
+eggs,Food
+milk,Food
+bread and butter,Food
+fruits,Food
+mango,Food
+bazar,Food
+cooking oil,Food
+sugar and salt,Food
+restaurant bill,Food
+food delivery,Food
+foodpanda order,Food
+Pathao food order,Food
+ice cream,Food
+juice,Food
+cold drink,Food
+sweets,Food
+mishti,Food
+birthday cake,Food
+paratha,Food
+haleem,Food
+kebab,Food
+street food,Food
+canteen lunch,Food
+office tiffin,Food
+iftar,Food
+sehri,Food
+Lunch at Star Kabab,Food
+treat to friends,Food
+dupurer khabar,Food
+rater khabar,Food
+sokaler nasta,Food
+ruti sobji,Food
+cha biscuit,Food
+bazar korlam,Food
+দুপুরের খাবার,Food
+রাতের খাবার,Food
+সকালের নাস্তা,Food
+বাজার,Food
+বিরিয়ানি,Food
+চা,Food
+ফল কেনা,Food
+মাছ মাংস,Food
+চাল ডাল,Food
+ইফতার,Food
+সবজি,Food
+uber ride,Transport
+Uber ride to office,Transport
+pathao ride,Transport
+CNG fare,Transport
+rickshaw fare,Transport
+bus fare,Transport
+local bus,Transport
+train ticket,Transport
+metro rail card,Transport
+launch ticket,Transport
+air ticket,Transport
+inter-city bus ticket,Transport
+fuel,Transport
+petrol,Transport
+octane,Transport
+CNG gas refill,Transport
+parking fee,Transport
+toll,Transport
+motorcycle servicing,Transport
+bike tyre,Transport
+taxi,Transport
+ride share,Transport
+Dhaka metro recharge,Transport
+Rapid pass top up,Transport
+ferry fare,Transport
+airport transfer,Transport
+auto rickshaw,Transport
+Obhai ride,Transport
+car wash,Transport
+bike mobil oil,Transport
+rickshaw bhara,Transport
+bus bhara,Transport
+gari bhara,Transport
+cng bhara,Transport
+office jaoar bhara,Transport
+রিকশা ভাড়া,Transport
+বাস ভাড়া,Transport
+সিএনজি ভাড়া,Transport
+পেট্রোল,Transport
+ট্রেনের টিকেট,Transport
+লঞ্চ ভাড়া,Transport
+গাড়ি ভাড়া,Transport
+electricity bill,Bills
+Electricity Bill,Bills
+gas bill,Bills
+water bill,Bills
+wifi bill,Bills
+internet bill,Bills
+mobile recharge,Bills
+mobile data pack,Bills
+DESCO bill,Bills
+DPDC bill,Bills
+WASA bill,Bills
+Titas gas bill,Bills
+broadband,Bills
+house rent,Bills
+flat rent,Bills
+service charge,Bills
+maintenance fee,Bills
+dish TV bill,Bills
+cable TV bill,Bills
+prepaid meter recharge,Bills
+Grameenphone recharge,Bills
+Robi recharge,Bills
+Banglalink data,Bills
+loan installment,Bills
+credit card bill,Bills
+insurance premium,Bills
+utility bills,Bills
+phone bill,Bills
+garbage bill,Bills
+security guard bill,Bills
+lift charge,Bills
+current bill,Bills
+basa vara,Bills
+bijli bill,Bills
+gas er bill,Bills
+বিদ্যুৎ বিল,Bills
+গ্যাস বিল,Bills
+পানির বিল,Bills
+ইন্টারনেট বিল,Bills
+বাসা ভাড়া,Bills
+মোবাইল রিচার্জ,Bills
+কিস্তি,Bills
+shirt,Shopping
+t-shirt,Shopping
+jeans,Shopping
+panjabi,Shopping
+saree,Shopping
+three piece,Shopping
+kurti,Shopping
+shoes,Shopping
+sandals,Shopping
+sneakers,Shopping
+bag,Shopping
+wallet,Shopping
+wristwatch,Shopping
+sunglasses,Shopping
+perfume,Shopping
+cosmetics,Shopping
+lipstick,Shopping
+skincare,Shopping
+furniture,Shopping
+curtains,Shopping
+bedsheet,Shopping
+utensils,Shopping
+kitchen items,Shopping
+home decor,Shopping
+phone cover,Shopping
+earphones,Shopping
+phone charger,Shopping
+headphones,Shopping
+laptop bag,Shopping
+power bank,Shopping
+Daraz order,Shopping
+online shopping,Shopping
+gift for friend,Shopping
+Eid shopping,Shopping
+winter jacket,Shopping
+sweater,Shopping
+Aarong,Shopping
+Shopping,Shopping
+jama kapor,Shopping
+juta kena,Shopping
+kapor kena,Shopping
+eid er kenakata,Shopping
+জামা কাপড়,Shopping
+জুতা,Shopping
+শাড়ি,Shopping
+পাঞ্জাবি,Shopping
+ব্যাগ,Shopping
+কেনাকাটা,Shopping
+ঈদের কেনাকাটা,Shopping
+tuition fee,Education
+semester fee,Education
+exam fee,Education
+admission fee,Education
+coaching fee,Education
+books,Education
+textbooks,Education
+notebook,Education
+pen and pencil,Education
+stationery,Education
+calculator,Education
+online course,Education
+Udemy course,Education
+Coursera subscription,Education
+IELTS fee,Education
+GRE registration,Education
+library fee,Education
+lab fee,Education
+thesis printing,Education
+photocopy,Education
+printing assignment,Education
+private tutor fee,Education
+tuition er taka,Education
+boi kena,Education
+coaching er fee,Education
+exam fee jama,Education
+admission form,Education
+টিউশন ফি,Education
+পরীক্ষার ফি,Education
+বই কেনা,Education
+কোচিং ফি,Education
+ভর্তি ফি,Education
+খাতা কলম,Education
+doctor visit,Health
+doctor fee,Health
+consultation fee,Health
+medicine,Health
+pharmacy,Health
+antibiotics,Health
+vitamins,Health
+hospital bill,Health
+blood test,Health
+x-ray,Health
+ultrasound,Health
+MRI scan,Health
+dental checkup,Health
+tooth filling,Health
+eye checkup,Health
+eyeglasses,Health
+physiotherapy,Health
+vaccine,Health
+health checkup,Health
+gym membership,Health
+yoga class,Health
+surgery,Health
+ambulance,Health
+medical test,Health
+first aid,Health
+health insurance,Health
+diagnostic center,Health
+oshudh kena,Health
+doctor er fee,Health
+test korano,Health
+hospital er bill,Health
+ডাক্তার ফি,Health
+ওষুধ,Health
+হাসপাতাল বিল,Health
+রক্ত পরীক্ষা,Health
+চশমা,Health
+movie ticket,Entertainment
+cinema,Entertainment
+Netflix subscription,Entertainment
+Spotify,Entertainment
+YouTube Premium,Entertainment
+Chorki subscription,Entertainment
+Bioscope,Entertainment
+game topup,Entertainment
+PUBG UC,Entertainment
+Free Fire diamonds,Entertainment
+Steam game,Entertainment
+PlayStation,Entertainment
+concert ticket,Entertainment
+cricket match ticket,Entertainment
+amusement park,Entertainment
+water park,Entertainment
+Fantasy Kingdom,Entertainment
+picnic,Entertainment
+trip to Cox's Bazar,Entertainment
+resort stay,Entertainment
+hangout with friends,Entertainment
+party,Entertainment
+karaoke,Entertainment
+bowling,Entertainment
+board game,Entertainment
+birthday party,Entertainment
+zoo ticket,Entertainment
+boat ride,Entertainment
+Playing games,Entertainment
+ghurte jawa,Entertainment
+adda,Entertainment
+cinema dekha,Entertainment
+game kena,Entertainment
+সিনেমা টিকেট,Entertainment
+ঘুরতে যাওয়া,Entertainment
+পিকনিক,Entertainment
+গেম টপআপ,Entertainment
+donation,Others
+charity,Others
+zakat,Others
+fitra,Others
+mosque donation,Others
+haircut,Others
+salon,Others
+parlour,Others
+laundry,Others
+dry cleaning,Others
+courier charge,Others
+postage,Others
+bank charge,Others
+ATM fee,Others
+traffic fine,Others
+passport fee,Others
+visa fee,Others
+NID correction fee,Others
+notary,Others
+legal fee,Others
+repair,Others
+plumber,Others
+electrician,Others
+house help salary,Others
+maid salary,Others
+pet food,Others
+vet fee,Others
+wedding gift,Others
+miscellaneous,Others
+unknown expense,Others
+loan to friend,Others
+bKash cash out fee,Others
+tax payment,Others
+chul kata,Others
+dan korlam,Others
+mistri bill,Others
+kuriar,Others
+দান,Others
+যাকাত,Others
+ফিতরা,Others
+চুল কাটা,Others
+কুরিয়ার,Others
+বিবিধ,Others
+transport,Transport
+transportation,Transport
+transport cost,Transport
+transport fare,Transport
+daily transport,Transport
+monthly transport,Transport
+travel cost,Transport
+travel fare,Transport
+commute,Transport
+daily commute,Transport
+conveyance,Transport
+conveyance bill,Transport
+vehicle fare,Transport
+eating outside,Food
+eating out,Food
+daily eating outside,Food
+eating daily outside,Food
+outside food,Food
+daily food,Food

@@ -1,0 +1,8 @@
+# Keep line endings consistent between Windows and other systems
+* text=auto
+*.bat text eol=crlf
+*.joblib binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary

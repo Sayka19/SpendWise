@@ -1,0 +1,12 @@
+# SpendWise web-server rules
+Options -Indexes
+
+ErrorDocument 403 /spendwise/error.php?c=403
+ErrorDocument 404 /spendwise/error.php?c=404
+ErrorDocument 500 /spendwise/error.php?c=500
+ErrorDocument 503 /spendwise/error.php?c=503
+
+# Never serve database dumps, notes, scripts or logs
+<FilesMatch "\.(sql|md|bat|log|ini|bak|py|joblib|lock)$">
+    Require all denied
+</FilesMatch>

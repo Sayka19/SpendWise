@@ -1,0 +1,222 @@
+/* =====================================================================
+   SpendWise design system: one palette, one type stack, shared by the
+   public site, the user area and (via admin.css) the admin area.
+   Loaded AFTER Bootstrap and the layout stylesheets so it can override them.
+   Colours were checked for WCAG AA contrast (4.5:1 for text).
+   ===================================================================== */
+:root {
+  /* Brand */
+  --sw-dark: #062a1e;          /* navbar, sidebar, footer */
+  --sw-dark-2: #092e23;
+  --sw-forest: #0b5d3f;
+  --sw-primary: #087c58;       /* buttons, links, focus: 5.2:1 on white */
+  --sw-primary-hover: #065f46;
+  --sw-primary-soft: #e6f3ed;
+  --sw-accent: #34d399;        /* highlights on DARK backgrounds only */
+  --sw-label: #047857;         /* small green labels on white: 5.5:1 */
+  /* Surfaces and text */
+  --sw-bg: #f0f5f2;
+  --sw-border: #dce7e1;
+  --sw-text: #15352b;
+  --sw-text-soft: #4b6a5f;
+  /* Status */
+  --sw-warning-text: #92400e;  /* amber as TEXT: 7:1 on white (bright amber is for bars/icons only) */
+  --sw-warning-bg: #fef3c7;
+  --sw-danger: #b4232a;        /* 6.5:1 on white */
+  --sw-info: #0b6580;
+
+  /* One type stack everywhere: Poppins for Latin, Noto Sans Bengali for Bangla and the taka sign */
+  --sw-font: 'Poppins', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Re-point Bootstrap's theme colours to the brand */
+  --bs-body-font-family: var(--sw-font);
+  --bs-primary: #087c58;   --bs-primary-rgb: 8,124,88;
+  --bs-success: #087c58;   --bs-success-rgb: 8,124,88;
+  --bs-danger:  #b4232a;   --bs-danger-rgb: 180,35,42;
+  --bs-info:    #0b6580;   --bs-info-rgb: 11,101,128;
+  --bs-link-color: #087c58;       --bs-link-color-rgb: 8,124,88;
+  --bs-link-hover-color: #065f46; --bs-link-hover-color-rgb: 6,95,70;
+  --bs-primary-bg-subtle: #d9efe6; --bs-primary-border-subtle: #9fd3bd; --bs-primary-text-emphasis: #064e3b;
+  --bs-info-bg-subtle: #d6eef4;    --bs-info-border-subtle: #9ccfdc;    --bs-info-text-emphasis: #0a4a5c;
+  --bs-focus-ring-color: rgba(8,124,88,.25);
+}
+
+html, body, .public-site, .user-site { font-family: var(--sw-font); }
+body { font-variant-numeric: tabular-nums; }          /* amounts line up in columns */
+h1, h2, h3, h4, h5, h6 { font-family: var(--sw-font); }
+
+/* ---------- Buttons (Bootstrap hard-codes its own blue/green/red per button) ---------- */
+.btn-primary, .btn-success {
+  --bs-btn-bg: #087c58; --bs-btn-border-color: #087c58;
+  --bs-btn-hover-bg: #065f46; --bs-btn-hover-border-color: #065f46;
+  --bs-btn-active-bg: #064e3b; --bs-btn-active-border-color: #064e3b;
+  --bs-btn-disabled-bg: #087c58; --bs-btn-disabled-border-color: #087c58;
+  --bs-btn-focus-shadow-rgb: 8,124,88;
+}
+.btn-outline-primary, .btn-outline-success {
+  --bs-btn-color: #087c58; --bs-btn-border-color: #087c58;
+  --bs-btn-hover-bg: #087c58; --bs-btn-hover-border-color: #087c58;
+  --bs-btn-active-bg: #065f46; --bs-btn-active-border-color: #065f46;
+  --bs-btn-disabled-color: #087c58; --bs-btn-disabled-border-color: #087c58;
+  --bs-btn-focus-shadow-rgb: 8,124,88;
+}
+.btn-danger {
+  --bs-btn-bg: #b4232a; --bs-btn-border-color: #b4232a;
+  --bs-btn-hover-bg: #8f1b21; --bs-btn-hover-border-color: #8f1b21;
+  --bs-btn-active-bg: #7a171c; --bs-btn-active-border-color: #7a171c;
+  --bs-btn-disabled-bg: #b4232a; --bs-btn-disabled-border-color: #b4232a;
+}
+.btn-outline-danger {
+  --bs-btn-color: #b4232a; --bs-btn-border-color: #b4232a;
+  --bs-btn-hover-bg: #b4232a; --bs-btn-hover-border-color: #b4232a;
+  --bs-btn-active-bg: #8f1b21; --bs-btn-active-border-color: #8f1b21;
+}
+.btn-dark {
+  --bs-btn-bg: #062a1e; --bs-btn-border-color: #062a1e;
+  --bs-btn-hover-bg: #0b5d3f; --bs-btn-hover-border-color: #0b5d3f;
+  --bs-btn-active-bg: #0b5d3f; --bs-btn-active-border-color: #0b5d3f;
+}
+
+/* ---------- Text colours that must stay readable ---------- */
+.text-warning { color: var(--sw-warning-text) !important; }       /* bars and icons keep the bright amber */
+.text-muted   { color: var(--sw-text-soft) !important; }
+
+/* ---------- Forms, pagination, checks ---------- */
+.form-control:focus, .form-select:focus { border-color: #087c58; box-shadow: 0 0 0 .2rem rgba(8,124,88,.2); }
+.form-check-input:checked { background-color: #087c58; border-color: #087c58; }
+.form-check-input:focus { border-color: #087c58; box-shadow: 0 0 0 .2rem rgba(8,124,88,.2); }
+.pagination {
+  --bs-pagination-color: #087c58; --bs-pagination-hover-color: #065f46;
+  --bs-pagination-focus-color: #065f46; --bs-pagination-active-bg: #087c58; --bs-pagination-active-border-color: #087c58;
+}
+
+/* ---------- Category labels in tables ---------- */
+.cat-pill { display: inline-block; padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.cat-pill-expense { background: #fde8e8; color: #8f1b21; }
+.cat-pill-income  { background: #dcf3e8; color: #065f46; }
+
+/* ---------- Phone layout: data tables become one card per row (no hidden columns) ---------- */
+@media (max-width: 575.98px) {
+  .table-stack thead { display: none; }
+  .table-stack, .table-stack tbody { display: block; width: 100%; }
+  .table-stack tr { display: block; margin: 10px 10px 0; padding: 6px 14px; background: #fff; border: 1px solid var(--sw-border); border-radius: 12px; }
+  .table-stack tr:last-child { margin-bottom: 10px; }
+  .table-stack td { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 0 !important; border: 0 !important; text-align: right; background: transparent !important; }
+  .table-stack td::before { content: attr(data-label); flex: 0 0 auto; font-weight: 600; font-size: .8rem; color: var(--sw-text-soft); text-align: left; }
+  .table-stack td.actions { justify-content: flex-end; border-top: 1px solid var(--sw-border) !important; margin-top: 4px; padding-top: 10px !important; }
+  .table-stack td.actions::before { display: none; }
+  .table-stack td[colspan] { display: block; text-align: center; }
+  .table-stack td[colspan]::before { display: none; }
+  .table-stack .table-hover > tbody > tr:hover > * { --bs-table-bg-state: transparent; }
+}
+
+/* ---------- Dashboard stat cards: 2 x 2 on phones, no icon ---------- */
+@media (max-width: 575.98px) {
+  .user-site .stat-card .icon-box { display: none; }
+  .user-site .stat-card .card-body { padding: .85rem; }
+  .user-site .stat-card .fs-5 { font-size: 1rem !important; }
+}
+
+/* ---------- Login / register ---------- */
+.public-site:has(.auth-shell) { background: var(--sw-bg); }
+.auth-shell { display: flex; justify-content: center; padding: 1rem 0 2.5rem; }
+.auth-card { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--sw-border); border-radius: 18px; box-shadow: 0 18px 44px rgba(6,42,30,.12); padding: 2rem 2rem 1.6rem; }
+.auth-head { text-align: center; margin-bottom: 1.4rem; }
+.auth-logo { margin: 0 auto .9rem; width: 54px; height: 54px; font-size: 1.6rem; }
+.auth-title { font-size: 1.5rem; font-weight: 700; margin: 0 0 .25rem; color: var(--sw-text); }
+.auth-sub { color: var(--sw-text-soft); margin: 0; font-size: .95rem; }
+.auth-card .form-label { font-weight: 600; font-size: .9rem; color: var(--sw-text); }
+.auth-card .form-control { padding: .65rem .85rem; }
+.auth-card .btn-success { padding: .7rem; font-weight: 600; }
+
+/* ---------- Phone top bar: keep title, bell and account on one row ---------- */
+@media (max-width: 480px) {
+  .user-site .topbar { flex-wrap: nowrap; gap: 8px; }
+  .user-site .topbar h5 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-site .topbar .dropdown-toggle { display: inline-block; max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+  .user-site .topbar .gap-3 { gap: .75rem !important; flex-shrink: 0; }
+}
+
+/* ---------- Public footer ---------- */
+.public-footer { background: #041f16; color: rgba(255,255,255,.72); font-size: .92rem; }
+.public-footer a { color: rgba(255,255,255,.72); text-decoration: none; }
+.public-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.public-footer .footer-about { max-width: 34ch; line-height: 1.65; }
+.public-footer .footer-title { font-size: .8rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #6ee7b7; margin: 0 0 .9rem; }
+.public-footer .footer-links { list-style: none; margin: 0; padding: 0; }
+.public-footer .footer-links li { margin-bottom: .55rem; }
+.public-footer .footer-rule { border: 0; border-top: 1px solid rgba(255,255,255,.14); margin: 2rem 0 1.1rem; opacity: 1; }
+.public-footer .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; font-size: .85rem; color: rgba(255,255,255,.62); }
+
+/* ---------- Privacy Policy and Terms: same heading style as the rest of the site ---------- */
+.legal-doc { max-width: 800px; }
+.legal-doc .lead { font-size: 1.12rem; font-weight: 400; color: var(--sw-text); line-height: 1.7; margin-bottom: 2rem; }
+.legal-doc h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; color: var(--sw-dark); margin: 2.4rem 0 .8rem; padding-top: 1.4rem; border-top: 1px solid var(--sw-border); }
+.legal-doc h2:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.legal-doc p, .legal-doc li { color: var(--sw-text); line-height: 1.75; }
+.legal-doc ul { padding-left: 1.3rem; margin-bottom: 0; }
+.legal-doc li { margin-bottom: .5rem; }
+.legal-doc li::marker { color: var(--sw-primary); }
+.legal-doc strong { font-weight: 600; }
+
+/* ---------- One heading weight across the site (Poppins 500 reads like body text) ---------- */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 600; }
+.fw-bold, .section-title, .hero h1, .page-hero h1 { font-weight: 700; }
+
+/* ---------- Login / register: one consistent set of sizes and link styles ---------- */
+.auth-card .mb-3 { margin-bottom: 1.1rem !important; }
+.auth-card a { color: var(--sw-primary); font-weight: 600; }
+.auth-card a:hover { color: var(--sw-primary-hover); }
+
+
+.pw-match { font-size: .82rem; margin-top: .45rem; min-height: 1.15rem; }
+.pw-match.ok { color: #065f46; }
+.pw-match.bad { color: var(--sw-danger); }
+
+/* terms checkbox */
+.auth-consent { display: flex; align-items: flex-start; gap: .65rem; padding-left: 0; margin: 1.3rem 0; }
+.auth-consent .form-check-input { float: none; margin: .22rem 0 0; width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
+.auth-consent .form-check-label { font-size: .9rem; color: var(--sw-text); line-height: 1.5; }
+
+/* links under the form */
+.auth-links { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--sw-border); text-align: center; font-size: .9rem; color: var(--sw-text-soft); }
+.auth-links p { margin: 0 0 .7rem; }
+.auth-links .auth-note { display: flex; align-items: center; justify-content: center; gap: .45rem; font-size: .85rem; }
+.auth-links .auth-home { display: inline-flex; align-items: center; gap: .4rem; color: var(--sw-text-soft); text-decoration: none; font-weight: 500; }
+.auth-links .auth-home:hover { color: var(--sw-primary-hover); text-decoration: underline; }
+
+/* ---------- Password show/hide button: part of the field, same border, radius and focus ring everywhere ---------- */
+.input-group > .form-control:has(+ .pw-toggle) { border-right: 0; }
+.input-group > .pw-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--sw-text-soft);
+  border: 1px solid var(--bs-border-color); border-left: 0;
+  border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0 !important;
+  padding: 0 .95rem; font-size: 1.05rem;
+}
+.input-group > .pw-toggle:hover { background: var(--sw-primary-soft); color: var(--sw-primary-hover); }
+.input-group > .pw-toggle:active { background: #d4eadf; }
+.input-group > .pw-toggle:focus-visible { outline: 2px solid var(--sw-primary); outline-offset: -3px; box-shadow: none; }
+/* one focus ring around the whole field (input + button) */
+.input-group:has(> .pw-toggle):focus-within { border-radius: var(--bs-border-radius); box-shadow: 0 0 0 .2rem rgba(8,124,88,.2); }
+.input-group:has(> .pw-toggle):focus-within > .form-control,
+.input-group:has(> .pw-toggle):focus-within > .pw-toggle { border-color: var(--sw-primary); }
+.input-group:has(> .pw-toggle):focus-within > .form-control { box-shadow: none; }
+
+/* ---------- Links: no underline at rest; underline appears on hover and keyboard focus ---------- */
+a { text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.btn, .btn:hover, .nav-link, .nav-link:hover, .brand-link, .brand-link:hover, .page-link, .page-link:hover,
+.dropdown-item, .dropdown-item:hover, .list-group-item-action:hover, .card-link:hover { text-decoration: none; }
+/* in-text links keep a clear cue without an underline: brand colour + heavier weight */
+.legal-doc a, .auth-consent a, .form-text a, .text-muted a { font-weight: 600; }
+
+/* ---------- Password requirements checklist (register) ---------- */
+.pw-checklist { margin-top: .65rem; font-size: .88rem; color: var(--sw-text-soft); }
+.pw-checklist .pw-check-title { margin-bottom: .3rem; }
+.pw-checklist ul { list-style: none; margin: 0; padding-left: .1rem; }
+.pw-checklist li { margin-bottom: .2rem; }
+.pw-checklist i { margin-right: .35rem; font-size: .95rem; vertical-align: -1px; }
+.pw-checklist ul i { margin-right: .4rem; }
+.pw-checklist .ok { color: #065f46; }
+.pw-checklist .ok i { color: #087c58; }

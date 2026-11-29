@@ -1,0 +1,96 @@
+{
+  "model_version": "v2-20261129-114330",
+  "algorithm": "LinearSVM (calibrated)",
+  "cv_macro_f1": {},
+  "validation_results": {
+    "LogisticRegression": {
+      "accuracy": 0.65625,
+      "macro_f1": 0.632164039212932
+    },
+    "LinearSVM (calibrated)": {
+      "accuracy": 0.6691176470588235,
+      "macro_f1": 0.6436388615761711
+    },
+    "ComplementNB": {
+      "accuracy": 0.6259191176470589,
+      "macro_f1": 0.5851214659889901
+    },
+    "RandomForest": {
+      "accuracy": 0.5597426470588235,
+      "macro_f1": 0.536450864136959
+    }
+  },
+  "items": 620,
+  "train_rows": 3035,
+  "validation_rows": 1088,
+  "test_rows": 978,
+  "accuracy": 0.7617586912065439,
+  "macro_f1": 0.7620833545389165,
+  "min_confidence": 0.29,
+  "held_out_coverage_at_min_confidence": 0.9008179959100204,
+  "held_out_accuracy_at_min_confidence": 0.811577752553916,
+  "note": "Synthetic data; exact duplicate groups linked, semantic overlap may remain. Validation selects model and threshold. Test untouched until final evaluation. Candidate is the evaluated train-only model.",
+  "report": {
+    "Bills": {
+      "precision": 0.6952380952380952,
+      "recall": 0.6759259259259259,
+      "f1-score": 0.6854460093896714,
+      "support": 108.0
+    },
+    "Education": {
+      "precision": 0.9130434782608695,
+      "recall": 0.9210526315789473,
+      "f1-score": 0.9170305676855895,
+      "support": 114.0
+    },
+    "Entertainment": {
+      "precision": 0.7162162162162162,
+      "recall": 0.7361111111111112,
+      "f1-score": 0.726027397260274,
+      "support": 144.0
+    },
+    "Food": {
+      "precision": 0.7525773195876289,
+      "recall": 0.8342857142857143,
+      "f1-score": 0.7913279132791328,
+      "support": 175.0
+    },
+    "Health": {
+      "precision": 0.9846153846153847,
+      "recall": 0.7272727272727273,
+      "f1-score": 0.8366013071895425,
+      "support": 88.0
+    },
+    "Others": {
+      "precision": 0.792,
+      "recall": 0.7021276595744681,
+      "f1-score": 0.7443609022556391,
+      "support": 141.0
+    },
+    "Shopping": {
+      "precision": 0.5663716814159292,
+      "recall": 0.6530612244897959,
+      "f1-score": 0.6066350710900474,
+      "support": 98.0
+    },
+    "Transport": {
+      "precision": 0.7787610619469026,
+      "recall": 0.8,
+      "f1-score": 0.7892376681614349,
+      "support": 110.0
+    },
+    "accuracy": 0.7617586912065439,
+    "macro avg": {
+      "precision": 0.7748529046601282,
+      "recall": 0.7562296242798363,
+      "f1-score": 0.7620833545389165,
+      "support": 978.0
+    },
+    "weighted avg": {
+      "precision": 0.7704449205618586,
+      "recall": 0.7617586912065439,
+      "f1-score": 0.7632332990540662,
+      "support": 978.0
+    }
+  }
+}

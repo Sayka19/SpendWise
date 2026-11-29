@@ -1,0 +1,7 @@
+.sw-search-wrap{position:relative;width:100%;max-width:480px;z-index:20}
+.sw-suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;color:#17332a;border:1px solid #d1e0d9;border-radius:0 0 10px 10px;box-shadow:0 8px 20px #092e2322;max-height:280px;overflow-y:auto;z-index:1000}
+.sw-suggestions[hidden]{display:none!important}
+.sw-suggestions button{display:block;width:100%;text-align:left;background:white;color:#17332a;border:0;border-radius:0;padding:12px 16px;cursor:pointer;font:inherit;white-space:normal;overflow-wrap:anywhere}
+.sw-suggestions button:hover,.sw-suggestions button[aria-selected="true"]{background:#e6f3ed;color:#17332a}
+.sw-suggestions small{display:block;color:#536b61;margin-top:3px}
+.sw-suggestions .sw-empty{padding:12px 16px}

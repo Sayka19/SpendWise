@@ -1,0 +1,16 @@
+{
+  "model_version": "v2-20261129-114330",
+  "algorithm": "LinearSVM (calibrated)",
+  "min_confidence": 0.29,
+  "classes": [
+    "Bills",
+    "Education",
+    "Entertainment",
+    "Food",
+    "Health",
+    "Others",
+    "Shopping",
+    "Transport"
+  ],
+  "trained_at": "2026-11-29T11:43:31"
+}

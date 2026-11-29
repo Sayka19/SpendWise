@@ -1,0 +1,13 @@
+.report-actions{margin-bottom:14px}
+.report-actions button{cursor:pointer}
+.report-head{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  aside,header,.report-actions,.alert,.flash{display:none!important}
+  body{display:block;background:#fff;font-size:12px}
+  main{padding:0!important;margin:0!important;width:100%!important}
+  .report-head{display:block;margin-bottom:10px;border-bottom:1px solid #999;padding-bottom:6px}
+  .panel{break-inside:avoid;box-shadow:none!important;border:1px solid #ccc;margin:0 0 8px!important;padding:8px!important}
+  .metrics{break-inside:avoid}
+  table{break-inside:auto}tr{break-inside:avoid}
+}
