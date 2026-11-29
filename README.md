@@ -10,6 +10,16 @@ An AI-assisted personal finance manager for Bangladesh. Users record income and 
 | **Registered user** | Manage profile, income, expenses, custom categories, monthly budgets (with 80%/100% alerts) and savings goals (with progress alerts); dashboard; weekly/monthly/custom reports (PDF, print, CSV); AI category suggestion while typing an expense; next-month expense forecast; spending insights; download all their data; delete their account |
 | **Administrator** | System statistics; activate/deactivate users; manage default categories; system settings (alert threshold, registrations on/off); ML monitoring; printable usage report; activity log. Admins **cannot** see individual users' financial records |
 
+## Team members
+
+Group **Reactors**, East West University, CSE479 Web Programming.
+
+| Name | Student ID |
+|---|---|
+| Asrafun Nahar Raisa | 2023-3-60-228 |
+| Sayka Ferdous | 2023-3-60-110 |
+| Khaleda Sultana Jamie | 2023-3-60-397 |
+
 ## Technology
 
 PHP 8 + MariaDB/MySQL (PDO), Bootstrap 5 (self-hosted), Python 3 + scikit-learn for the ML features. No external services are called at run time: fonts, icons and scripts are served from `assets/vendor`.
@@ -60,10 +70,6 @@ C:\xampp\php\php.exe tests\smoke_test.php
 
 It registers a temporary user, runs about 60 checks (pages load, access control, CSRF, validation, escaping, brute-force lock, logout, data export and deletion, blocked folders, security headers) and deletes the user afterwards.
 
-## Backups
-
-Double-click `database/backup.bat` (or schedule it in Windows Task Scheduler). It writes a dated `.sql` file to `database/backups/` (not reachable from the web) and keeps the newest 14.
-
 ## Security overview
 
 Password hashing (bcrypt), CSRF tokens on every form, prepared statements everywhere, output escaping, role-based access with per-request account checks, login lock-out after repeated failures, 30-minute idle session timeout, POST-only logout, security headers including a strict Content-Security-Policy, no third-party requests, admin cannot read user finance data, folders with code/config/models blocked from the web, errors logged but never shown.
@@ -80,10 +86,9 @@ Password hashing (bcrypt), CSRF tokens on every form, prepared statements everyw
 
 - Serve it over **HTTPS** (the session cookie becomes `Secure` and HSTS is sent automatically).
 - Create a dedicated MySQL user with a strong password and set the `SPENDWISE_DB_*` variables. Do not use `root`.
-- Replace the placeholder support e-mail in the privacy policy and terms, and have them reviewed for your jurisdiction.
-- Run `database/backup.bat` on a schedule and test a restore.
+- Set a real support e-mail (`CONTACT_EMAIL` in `config/app.php`) and have the privacy policy and terms reviewed for your jurisdiction.
 - XAMPP is a development bundle; use a hardened Apache/PHP/MariaDB setup for production.
-- Not yet included: e-mail verification and self-service password reset (both need an outgoing mail service).
+- Not yet included: e-mail verification of new accounts. (Password reset by e-mailed code is included; it needs the Gmail settings in `config/mail.local.php`.)
 
 ## Design system
 
@@ -94,7 +99,7 @@ One palette and one type stack are shared by the public site, the user area and 
 ```
 admin/      administrator pages          auth/      login, register, logout
 user/       registered-user pages        includes/  shared PHP (auth, ML bridge, insights, layouts)
-ml/         Python models, training, service   database/  install + upgrade SQL, admin tool, backup
+ml/         Python models, training, service   database/  install SQL, admin tool
 assets/     css, js, images, vendor (self-hosted libraries)   tests/  smoke test
 ```
 

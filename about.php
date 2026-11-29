@@ -60,7 +60,7 @@ require 'includes/public_header.php';
         ['Do I need to register to see the features?', 'No. You can browse the Home, Features and About pages without an account. You need an account to record and track your finances.'],
         ['How does the automatic category suggestion work?', 'When you type an expense description, SpendWise suggests a category. You can accept it or choose a different one before saving.'],
         ['Can other people see my data?', 'No. Your records are visible only to you after you log in. Administrators cannot open your personal financial records.'],
-        ['I forgot my password. What should I do?', 'Self-service password reset is not available yet. If you remember your current password, you can change it from My Profile after logging in; otherwise please contact the administrator.'],
+        ['I forgot my password. What should I do?', 'On the log in page choose "Forgot your password?", enter your email and we will send you a 6-digit code. Enter the code with a new password to get back in. If you remember your current password, you can also change it from My Profile after logging in.'],
       ];
       foreach ($faqs as $i => $f): ?>
         <div class="accordion-item">
