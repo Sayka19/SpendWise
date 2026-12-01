@@ -6,6 +6,15 @@ $dbname   = getenv('SPENDWISE_DB_NAME') ?: 'spendwise';
 $username = getenv('SPENDWISE_DB_USER') ?: 'root';
 $password = getenv('SPENDWISE_DB_PASS') !== false ? getenv('SPENDWISE_DB_PASS') : '';
 
+// Safety net: the XAMPP defaults (root, no password) are fine on your own computer, but must never reach a real server.
+// Visitors from other machines get "unavailable" until a dedicated user is configured (or SPENDWISE_DEBUG=1 is set on purpose).
+$local_visitor = PHP_SAPI === 'cli' || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+if ($username === 'root' && $password === '' && getenv('SPENDWISE_DEBUG') !== '1' && !$local_visitor) {
+    error_log('SpendWise refused to start: the database user is "root" without a password. Set SPENDWISE_DB_USER and SPENDWISE_DB_PASS.');
+    http_response_code(503);
+    exit("SpendWise is temporarily unavailable. Please try again in a few minutes.");
+}
+
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",

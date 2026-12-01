@@ -1,9 +1,7 @@
   </main>
 </div>
 
-<script src="<?= BASE_URL ?>/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="<?= BASE_URL ?>/assets/js/password-toggle.js"></script>
-<script src="<?= BASE_URL ?>/assets/js/app.js"></script>
+<?php layout_scripts(LAYOUT_SCRIPTS_APP); ?>
 <script nonce="<?= csp_nonce() ?>">
   var sidebar = document.getElementById('sidebar');
   var overlay = document.getElementById('sidebarOverlay');

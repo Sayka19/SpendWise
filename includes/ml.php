@@ -5,10 +5,11 @@
  * stdin (never on the command line) and no shell is involved, so user text
  * cannot inject commands.
  *
- * If Python is not found, change ML_PYTHON to the full path of python.exe,
- * e.g. 'C:\\Python312\\python.exe'. Every caller handles a null result.
+ * If Python is not found, point ML_PYTHON at it: set the environment variable SPENDWISE_PYTHON, or add
+ *     const ML_PYTHON = 'C:\Python312\python.exe';
+ * to config/app.php. Every caller handles a null result.
  */
-const ML_PYTHON = 'python';
+if (!defined('ML_PYTHON')) define('ML_PYTHON', getenv('SPENDWISE_PYTHON') ?: 'python');
 const ML_SCRIPTS = ['predict_cli.py', 'forecast.py'];
 
 /* At most ML_MAX_PROCESSES Python processes run at once (each loads scikit-learn, which is heavy).
@@ -31,55 +32,89 @@ function ml_acquire_slot($wait) {
 }
 
 /* Optional fast path: ml/server.py keeps the model in memory (start it with ml/start_ml_service.bat).
- * Returns the decoded JSON, or null when the service is not running / answers badly. */
+ * It listens on 127.0.0.1 only and every request carries the secret in ml/service_token.txt. */
 const ML_SERVICE_PORT = 5055;
 const ML_SERVICE_ROUTES = ['predict_cli.py' => '/predict', 'forecast.py' => '/forecast'];
 
-function ml_service_up() {
-    $fp = @fsockopen('127.0.0.1', ML_SERVICE_PORT, $errno, $errstr, 0.2);
-    if (!$fp) return false;
-    fclose($fp);
-    return is_file(__DIR__ . '/../ml/service_token.txt');
+function ml_service_token() {
+    static $token = null;
+    if ($token === null) {
+        $f = __DIR__ . '/../ml/service_token.txt';
+        $token = is_file($f) ? trim((string)file_get_contents($f)) : '';
+    }
+    return $token;
 }
 
-function ml_service_call($script, $body) {
+// For the admin monitoring page only: is something listening on the service port?
+function ml_service_up() {
+    static $up = null;
+    if ($up === null) {
+        $fp = @fsockopen('127.0.0.1', ML_SERVICE_PORT, $errno, $errstr, 0.2);
+        $up = $fp ? true : false;
+        if ($fp) fclose($fp);
+        $up = $up && ml_service_token() !== '';
+    }
+    return $up;
+}
+
+/* One HTTP call to the service. Returns the decoded JSON, or null when it is not running or answers badly.
+ * $down becomes true only when nothing is listening (so the caller may try to start it). */
+function ml_service_call($script, $body, &$down = false) {
+    $down  = false;
     $route = ML_SERVICE_ROUTES[$script] ?? null;
-    $token = is_file(__DIR__ . '/../ml/service_token.txt') ? trim((string)file_get_contents(__DIR__ . '/../ml/service_token.txt')) : '';
-    if (!$route || $token === '') return null;
-    $fp = @fsockopen('127.0.0.1', ML_SERVICE_PORT, $errno, $errstr, 0.2);
-    if (!$fp) return null;
-    stream_set_timeout($fp, 10);
-    fwrite($fp, "POST $route HTTP/1.1\r\nHost: 127.0.0.1\r\nX-SpendWise-Token: $token\r\nContent-Type: application/octet-stream\r\nContent-Length: " . strlen($body) . "\r\nConnection: close\r\n\r\n" . $body);
-    $resp = stream_get_contents($fp);
-    fclose($fp);
-    if (!is_string($resp) || strpos($resp, "\r\n\r\n") === false) return null;
-    [$head, $payload] = explode("\r\n\r\n", $resp, 2);
-    if (!preg_match('#^HTTP/1\.[01] 200#', $head)) return null;
-    $json = json_decode($payload, true);
+    if (!$route || !function_exists('curl_init')) return null;
+    $token = ml_service_token();
+    if ($token === '') { $down = true; return null; }          // never started on this machine
+
+    $ch = curl_init('http://127.0.0.1:' . ML_SERVICE_PORT . $route);
+    curl_setopt_array($ch, [
+        CURLOPT_POST              => true,
+        CURLOPT_POSTFIELDS        => $body,
+        CURLOPT_HTTPHEADER        => ['X-SpendWise-Token: ' . $token, 'Content-Type: application/octet-stream', 'Expect:'],
+        CURLOPT_RETURNTRANSFER    => true,
+        CURLOPT_CONNECTTIMEOUT_MS => 300,
+        CURLOPT_TIMEOUT           => 10,
+        CURLOPT_PROXY             => '',                           // never send this through a system proxy
+    ]);
+    $resp   = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $errno  = curl_errno($ch);
+    $connected = curl_getinfo($ch, CURLINFO_CONNECT_TIME) > 0;
+    curl_close($ch);
+
+    // Nothing listening: "connection refused", or on Windows a connect timeout before any connection was made.
+    if ($resp === false) { $down = !$connected && in_array($errno, [CURLE_COULDNT_CONNECT, CURLE_OPERATION_TIMEDOUT], true); return null; }
+    if ($status !== 200) return null;
+    $json = json_decode((string)$resp, true);
     return is_array($json) ? $json : null;
 }
 
-/* Starts ml/server.py in the background when it is not running, so nobody has to remember to double-click the .bat file.
- * Windows only, local use. The command is built from constants (no user input) and is tried at most once a minute.
- * The request that triggers it is answered by the slower per-request fallback; later requests use the service. */
+/* Starts ml/server.py in the background when it is not running, so nobody has to remember to start it by hand.
+ * The command is built from constants only (no user input) and is tried at most once a minute. The request that
+ * triggers it is answered by the slower per-request fallback; later requests use the service.
+ * Windows uses `start /B`; Linux and macOS use `nohup`, with the paths passed as arguments, never spliced into a command. */
 function ml_autostart_service() {
-    if (stripos(PHP_OS, 'WIN') !== 0 || !function_exists('popen')) return;
-    $fp = @fsockopen('127.0.0.1', ML_SERVICE_PORT, $errno, $errstr, 0.2);
-    if ($fp) { fclose($fp); return; }                      // already running
     $lock = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'spendwise_ml_autostart.lock';
     if (is_file($lock) && time() - (int)@filemtime($lock) < 60) return;
-    @touch($lock);
     $server = realpath(__DIR__ . '/../ml/server.py');
     if (!$server) return;
-    $h = @popen('cmd /c start "" /B "' . ML_PYTHON . '" "' . $server . '" >NUL 2>&1 <NUL', 'r');
-    if ($h) pclose($h);
+    @touch($lock);
+    if (stripos(PHP_OS, 'WIN') === 0) {
+        if (!function_exists('popen')) return;
+        $h = @popen('cmd /c start "" /B "' . ML_PYTHON . '" "' . $server . '" >NUL 2>&1 <NUL', 'r');
+        if ($h) pclose($h);
+    } elseif (function_exists('proc_open')) {
+        $null = ['file', '/dev/null', 'w'];
+        $p = @proc_open(['sh', '-c', 'nohup "$0" "$1" >/dev/null 2>&1 &', ML_PYTHON, $server], [0 => ['file', '/dev/null', 'r'], 1 => $null, 2 => $null], $pipes);
+        if (is_resource($p)) proc_close($p);
+    }
 }
 
 function ml_run($script, $stdin, $wait = false) {
     if (!in_array($script, ML_SCRIPTS, true)) return null;
-    $fast = ml_service_call($script, $stdin);
+    $fast = ml_service_call($script, $stdin, $down);
     if ($fast !== null) return $fast;                      // service answered: no Python process needed
-    ml_autostart_service();                                // not running: start it for the next request
+    if ($down) ml_autostart_service();                     // nothing listening: start it for the next request
     if (!function_exists('proc_open')) return null;
     $slot = ml_acquire_slot($wait);
     if (!$slot) return null;

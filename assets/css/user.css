@@ -42,3 +42,14 @@
 .user-site .sw-bars { display:flex; gap:4px; align-items:flex-end; justify-content:center; height:180px; border-bottom:1px solid #dce7e1; background:repeating-linear-gradient(to top,transparent 0,transparent 44px,#e6ece8 44px,#e6ece8 45px); }
 .user-site .sw-bar { width:32%; max-width:32px; border-radius:4px 4px 0 0; }
 .user-site .sw-month small { display:block; margin-top:8px; font-size:.72rem; }
+
+/* ---- Ask SpendWise (AI chat) ---- */
+.chat-log { height: 52vh; min-height: 280px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.chat-msg { max-width: 85%; padding: .6rem .85rem; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; line-height: 1.45; }
+.chat-msg.bot { align-self: flex-start; background: #eef4f0; color: #17332a; border-bottom-left-radius: 4px; }
+.chat-msg.me { align-self: flex-end; background: #198754; color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.wait { opacity: .6; font-style: italic; }
+.chat-msg.fallback { background: #fff8e1; }
+.chat-msg.error { background: #fdecea; color: #842029; }
+.chat-form { display: flex; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid rgba(0,0,0,.08); }
+.chat-chips { display: flex; flex-wrap: wrap; gap: .4rem; }

@@ -12,6 +12,8 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report
 from sklearn.svm import LinearSVC
 from train_category import load_data, make_model, candidates
 ROOT = Path(__file__).resolve().parents[1]
+import sys; sys.path.insert(0, str(ROOT))
+from model_integrity import write_info   # records the model file's SHA-256 in model_info.json
 SEED = 42
 
 def norm(s):
@@ -82,7 +84,7 @@ def main():
     out=ROOT/'candidate_models'; out.mkdir(exist_ok=True)
     joblib.dump(model,out/'category_model.joblib')
     (out/'evaluation.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
-    (out/'model_info.json').write_text(json.dumps({'model_version':version,'algorithm':best,'min_confidence':threshold,'classes':list(model.classes_),'trained_at':datetime.now().isoformat(timespec='seconds')},indent=2),encoding='utf-8')
+    write_info(out,{'model_version':version,'algorithm':best,'min_confidence':threshold,'classes':list(model.classes_),'trained_at':datetime.now().isoformat(timespec='seconds')})   # also records the model file's SHA-256
     print('Selected:',best,'Test accuracy:',acc,'Macro F1:',f1,'Threshold:',threshold,'Coverage:',keep.mean(),flush=True)
     print('Saved candidate only:',out,flush=True)
 if __name__=='__main__': main()

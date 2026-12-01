@@ -52,7 +52,7 @@ $stmt->execute([$uid]);
 $notifications = $stmt->fetchAll();
 require __DIR__ . '/../includes/user_header.php';
 ?>
-<style>
+<style nonce="<?= csp_nonce() ?>">
 .notification-list .notification-unread {background:#edf8f2;border-left:4px solid #087c58;}
 .notification-list .notification-read {border-left:4px solid transparent;}
 .notification-list .notification-message {overflow-wrap:anywhere;min-width:0;}

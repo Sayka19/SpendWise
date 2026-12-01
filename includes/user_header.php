@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/layout.php';
 require_user();
 
 $current_page = basename($_SERVER['SCRIPT_NAME']);
@@ -19,23 +20,13 @@ $menu = [
     ['categories.php','bi-tags',         'My Categories'],
     ['reports.php',   'bi-file-earmark-bar-graph', 'Reports'],
     ['insights.php',  'bi-stars',        'AI Insights'],
+    ['chat.php',      'bi-chat-dots',    'Ask SpendWise'],
 ];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($page_title) ?> | SpendWise</title>
-  <link rel="icon" href="<?= BASE_URL ?>/assets/img/favicon.svg" type="image/svg+xml">
-  <link href="<?= BASE_URL ?>/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/css/style.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/poppins/poppins.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/noto-sans-bengali/noto-sans-bengali.css" rel="stylesheet">
-  <link href="<?= asset_url('css/user.css') ?>" rel="stylesheet">
-  <link href="<?= asset_url('css/theme.css') ?>" rel="stylesheet">
-</head>
+<?php layout_head($page_title . ' | SpendWise', [
+    'vendor/bootstrap/css/bootstrap.min.css', 'vendor/bootstrap-icons/bootstrap-icons.min.css', 'css/style.css',
+    'vendor/poppins/poppins.css', 'vendor/noto-sans-bengali/noto-sans-bengali.css', 'css/user.css', 'css/theme.css',
+]); ?>
 <body class="user-site">
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>

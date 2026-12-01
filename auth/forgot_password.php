@@ -12,8 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
         $error = 'Enter a valid email address.';
     } else {
+        // Answer first, work afterwards. Looking the account up, hashing the code and sending the e-mail take noticeably
+        // longer for a registered address, so doing them before the reply would let anyone find out who has an account
+        // by timing this page. The visitor gets the same instant redirect either way.
+        $_SESSION['reset_email'] = $email;
+        reply_then_continue('reset_password.php?sent=1');
+
         try {
-            ensure_password_otps_table($pdo);
             $st = $pdo->prepare("SELECT id, name FROM users WHERE email = ? AND status = 'active'");
             $st->execute([$email]);
             $user = $st->fetch();
@@ -45,9 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (Throwable $ex) {
             error_log('forgot_password: ' . $ex->getMessage());
         }
-        // Same result whether or not the address is registered, so this page cannot be used to find out who has an account
-        $_SESSION['reset_email'] = $email;
-        header('Location: reset_password.php?sent=1');
         exit;
     }
 }

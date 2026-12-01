@@ -8,7 +8,9 @@ admin_post('settings.php', function () {
     }
     $open = (($_POST['registration_open'] ?? '') === '1') ? '1' : '0';
 
-    $new = ['budget_warning_pct' => (string)$warn, 'registration_open' => $open];
+    $ai = (($_POST['ai_chat_enabled'] ?? '') === '1') ? '1' : '0';
+
+    $new = ['budget_warning_pct' => (string)$warn, 'registration_open' => $open, 'ai_chat_enabled' => $ai];
     $changes = [];
     foreach ($new as $key => $value) {
         $old = (string)get_setting($pdo, $key, '');
@@ -23,6 +25,7 @@ admin_post('settings.php', function () {
 
 $warn = budget_warning_pct($pdo);
 $open = get_setting($pdo, 'registration_open', '1') === '1';
+$aiOn = get_setting($pdo, 'ai_chat_enabled', '1') === '1';
 $title = 'Settings';
 include __DIR__.'/includes/header.php'; ?>
 <div class="panel">
@@ -38,6 +41,10 @@ include __DIR__.'/includes/header.php'; ?>
     <p>
       <label><input type="checkbox" name="registration_open" value="1" <?= $open ? 'checked' : '' ?>> <strong>Allow new user registrations</strong></label>
       <br><small class="muted">When off, the registration form rejects new sign-ups. Existing users are not affected.</small>
+    </p>
+    <p>
+      <label><input type="checkbox" name="ai_chat_enabled" value="1" <?= $aiOn ? 'checked' : '' ?>> <strong>Enable the AI chat assistant</strong></label>
+      <br><small class="muted">When off, the "Ask SpendWise" page stops answering. Users must also opt in themselves, and the Groq key is set in config/ai.local.php.</small>
     </p>
     <p><label><strong>Currency</strong></label><br><input value="Bangladeshi Taka (BDT, ৳)" disabled><br><small class="muted">The system currency is fixed to BDT.</small></p>
     <button type="submit">Save settings</button>

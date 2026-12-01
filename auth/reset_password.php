@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
 redirect_if_logged_in();
-ensure_password_otps_table($pdo);
 
 $errors = [];
 $email  = is_string($_SESSION['reset_email'] ?? null) ? $_SESSION['reset_email'] : '';

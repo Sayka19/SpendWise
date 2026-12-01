@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/layout.php';
 
 $current_page = basename($_SERVER['SCRIPT_NAME']);
 $page_title   = $page_title ?? 'SpendWise';
@@ -8,21 +9,10 @@ $reg_open     = registration_open($pdo);
 $is_admin     = $logged_in && ($_SESSION['role'] ?? '') === 'admin';
 $dash_url     = BASE_URL . ($is_admin ? '/admin/dashboard.php' : '/user/dashboard.php');
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SpendWise is an AI-powered personal finance manager. Track income and expenses, set budgets and savings goals in BDT.">
-  <title><?= e($page_title) ?></title>
-  <link rel="icon" href="<?= BASE_URL ?>/assets/img/favicon.svg" type="image/svg+xml">
-  <link href="<?= BASE_URL ?>/assets/vendor/poppins/poppins.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= asset_url('css/style.css') ?>" rel="stylesheet">
-  <link href="<?= BASE_URL ?>/assets/vendor/noto-sans-bengali/noto-sans-bengali.css" rel="stylesheet">
-  <link href="<?= asset_url('css/theme.css') ?>" rel="stylesheet">
-</head>
+<?php layout_head($page_title, [
+    'vendor/poppins/poppins.css', 'vendor/bootstrap/css/bootstrap.min.css', 'vendor/bootstrap-icons/bootstrap-icons.min.css',
+    'css/style.css', 'vendor/noto-sans-bengali/noto-sans-bengali.css', 'css/theme.css',
+], 'SpendWise is an AI-powered personal finance manager. Track income and expenses, set budgets and savings goals in BDT.'); ?>
 <body class="d-flex flex-column min-vh-100 public-site">
 
 <nav class="navbar navbar-expand-lg navbar-dark public-nav sticky-top">

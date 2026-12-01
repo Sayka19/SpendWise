@@ -1,5 +1,6 @@
 # ---- Secrets and local settings: never commit these ----
 config/mail.local.php
+config/ai.local.php
 .env
 .env.*
 ml/service_token.txt
@@ -9,6 +10,7 @@ database/backups/*
 !database/backups/.htaccess
 *.sql
 !database/install.sql
+!database/migrations/*.sql
 
 # ---- Build output and caches ----
 __pycache__/

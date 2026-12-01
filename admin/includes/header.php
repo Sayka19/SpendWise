@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/layout.php';
 $nav = [
     'dashboard.php'    => ['Overview',      'bi-speedometer2'],
     'users.php'        => ['Users',         'bi-people'],
@@ -11,15 +12,10 @@ $nav = [
     'profile.php'      => ['Profile',       'bi-person-circle'],
 ];
 $current = basename($_SERVER['SCRIPT_NAME']);
-?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= e($title) ?> | SpendWise Admin</title>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/vendor/poppins/poppins.css">
-<link rel="stylesheet" href="../assets/vendor/noto-sans-bengali/noto-sans-bengali.css">
-<link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-<link rel="stylesheet" href="<?= e(asset_url('css/admin.css')) ?>">
-</head><body>
+layout_head($title . ' | SpendWise Admin', [
+    'vendor/poppins/poppins.css', 'vendor/noto-sans-bengali/noto-sans-bengali.css', 'vendor/bootstrap-icons/bootstrap-icons.min.css', 'css/admin.css',
+]);
+?><body>
 <aside>
   <a class="brand" href="../index.php">
     <span class="brand-logo"><i class="bi bi-wallet2"></i></span>

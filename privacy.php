@@ -22,7 +22,8 @@ $contact = CONTACT_EMAIL;   // set in config/app.php
 
   <h2 class="h4 mt-4">How the AI features use your data</h2>
   <ul>
-    <li>Category suggestions, spending forecasts and insights are calculated on SpendWise's own server. Your descriptions and amounts are <strong>not sent to any outside AI service</strong>.</li>
+    <li>Category suggestions, spending forecasts and insights are calculated on SpendWise's own server. Your descriptions and amounts are <strong>not sent to any outside AI service</strong> by those features.</li>
+    <li><strong>Ask SpendWise (optional chat assistant):</strong> only if you turn it on, your question and a small summary of the figures needed to answer it (such as category totals, budget percentages, goal progress and, when you ask about specific purchases, a few recent expense descriptions) are sent to <strong>Groq</strong>, an outside AI provider, which generates the reply. Your name, e-mail address and account details are never sent. SpendWise does not store your chats. Groq handles the data under its own terms and privacy policy. You can turn the assistant off at any time on its page, and the administrator can disable it for everyone.</li>
     <li>To measure how well suggestions work, we record the category the model suggested, the category you finally chose and the model's confidence. <strong>The description is not stored in this record.</strong></li>
     <li>When adding an expense, you may optionally allow its description and selected system category to be considered for future shared model training. This links the feedback to the expense without copying its description. No training from these records is currently enabled. Editing or deleting the expense removes eligibility for future training. The choice does not affect ordinary use of SpendWise.</li>
     <li>Forecasts and insights use only your own records. They are estimates and not financial advice.</li>

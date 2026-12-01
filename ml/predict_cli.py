@@ -18,9 +18,8 @@ _info = None
 
 def load():
     global _model, _info
-    import joblib
-    _model = joblib.load(HERE / 'models' / 'category_model.joblib')
-    _info = json.loads((HERE / 'models' / 'model_info.json').read_text(encoding='utf-8'))
+    from model_integrity import load_verified   # refuses a model file that does not match its recorded SHA-256
+    _model, _info = load_verified(HERE / 'models')
 
 
 def predict(text):

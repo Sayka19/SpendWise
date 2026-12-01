@@ -4,6 +4,7 @@ require_user();
 $page_title='Reports';
 $uid=(int)$_SESSION['user_id'];
 header('Cache-Control: no-store, private');
+send_csp(true);   // the PDF export library (html2canvas) injects an unnonced <style> element; see send_csp() in auth_check.php
 function report_date($s){ if(!is_string($s)) return false; $d=DateTimeImmutable::createFromFormat('!Y-m-d',$s); return $d && $d->format('Y-m-d')===$s && $s>='1000-01-01' && $s<='9999-12-31'; }
 $from=$_GET['from']??''; $to=$_GET['to']??'';
 /* Weekly / monthly presets: ?period=week|month&ref=YYYY-MM-DD (any day inside the wanted period) */
@@ -39,7 +40,7 @@ $budgets=report_rows($pdo,"SELECT b.year,b.month,c.name,b.limit_amount,COALESCE(
 function report_pct($v,$max){return $max>0?max(0,min(100,100*$v/$max)):0;}
 require __DIR__.'/../includes/user_header.php';
 ?>
-<style>
+<style nonce="<?= csp_nonce() ?>">
 .report-bar{height:10px;background:#e7eeea;border-radius:8px;overflow:hidden}.report-bar span{display:block;height:100%;border-radius:8px}.report-section{break-inside:avoid}.report-amount{overflow-wrap:anywhere}@media print{.sidebar,.sidebar-overlay,.topbar,.report-controls,.alert,.no-print{display:none!important}.user-site .main-content{margin:0!important}.user-site .page-body{padding:0!important}.user-site{background:white!important}.card{box-shadow:none!important}.table-responsive{overflow:visible!important}.report-bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}thead{display:table-header-group}}
 .pdf-only{display:none}@page{size:A4;margin:10mm}@media print{.pdf-only{display:block!important}body,.user-site{font-size:12px!important}.card,.card-body{padding:.5rem .75rem!important}.mb-3{margin-bottom:.6rem!important}.report-bar{height:7px}.report-section,.card{break-inside:avoid}.table td,.table th{padding:.25rem .4rem!important}}.report-month-grid{column-count:2;column-gap:1rem}.report-month-grid>div{break-inside:avoid}
 </style>

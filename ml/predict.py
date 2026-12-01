@@ -1,6 +1,6 @@
 from pathlib import Path
-import joblib
-model=joblib.load(Path(__file__).resolve().parent/'models'/'category_model.joblib')
+from model_integrity import load_verified
+model,_info=load_verified(Path(__file__).resolve().parent/'models')
 while True:
  text=input('Expense description (blank to exit): ').strip()
  if not text: break

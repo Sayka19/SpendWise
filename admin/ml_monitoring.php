@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($res) {
         set_flash('success', sprintf('Prediction engine is working: sample "Lunch at a restaurant" -> %s (%d%% confidence), %.1f s.', $res['category'], round($res['confidence'] * 100), microtime(true) - $t));
     } else {
-        set_flash('danger', 'Prediction engine is not responding. Check that Python and the packages in ml/requirements.txt are installed (see ML_PYTHON in includes/ml.php). Users still get keyword suggestions.');
+        set_flash('danger', 'Prediction engine is not responding. Check that Python and the packages in ml/requirements.txt are installed (see ML_PYTHON in includes/ml.php, or set SPENDWISE_PYTHON). Users still get keyword suggestions.');
     }
     redirect_admin('ml_monitoring.php');
 }

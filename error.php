@@ -14,7 +14,7 @@ $msg = [
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $code ?> | SpendWise</title><meta name="robots" content="noindex">
 <link rel="icon" href="<?= $base ?>/assets/img/favicon.svg" type="image/svg+xml">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f5f2;color:#15352b;font:16px system-ui,"Segoe UI",sans-serif}
+<style<?= function_exists('csp_nonce') ? ' nonce="' . csp_nonce() . '"' : '' ?>>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f5f2;color:#15352b;font:16px system-ui,"Segoe UI",sans-serif}
 .box{max-width:460px;margin:24px;padding:36px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #0a2e2318;text-align:center}
 .code{font-size:56px;font-weight:700;color:#176047;line-height:1}h1{font-size:22px;margin:14px 0 8px}p{color:#4b6a5f;margin:0 0 22px}
 a{display:inline-block;background:#176047;color:#fff;text-decoration:none;padding:10px 20px;border-radius:9px}</style></head>

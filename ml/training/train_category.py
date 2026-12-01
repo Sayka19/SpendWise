@@ -25,6 +25,8 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys; sys.path.insert(0, str(ROOT))
+from model_integrity import write_info   # records the model file's SHA-256 in model_info.json
 SEED = 42
 TEMPLATES = ['{}', '{} today', 'Paid for {}', 'Cost of {}', 'Spent money on {}', 'Monthly spending on {}']
 
@@ -124,10 +126,10 @@ def main():
         'report': classification_report(test.category, pred, output_dict=True, zero_division=0),
     }
     (ROOT / 'models' / 'evaluation.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
-    (ROOT / 'models' / 'model_info.json').write_text(json.dumps({
+    write_info(ROOT / 'models', {   # also records the SHA-256 of the model file (see ml/model_integrity.py)
         'model_version': version, 'algorithm': best, 'min_confidence': min_conf,
         'classes': list(final.classes_), 'trained_at': datetime.now().isoformat(timespec='seconds'),
-    }, indent=2), encoding='utf-8')
+    })
     print('Saved model', version)
 
 

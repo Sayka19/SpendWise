@@ -29,3 +29,10 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .quick-actions a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #cfe1d7;border-radius:10px;background:#f4faf7;color:#065f46;text-decoration:none;font-weight:500}
 .quick-actions a:hover{background:#087c58;border-color:#087c58;color:#fff}
 @media(max-width:700px){aside{position:static;height:auto}.brand small{margin-left:51px}header .who{margin-top:8px}}
+/* Previous / Next links under long lists */
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:16px}
+.pager a,.pager span{padding:8px 12px;border-radius:8px}
+.pager a{background:#e6f3ed;color:#17332a;text-decoration:none}
+.pager a:hover{background:#cfe8dc}
+.pager .current{color:#527469}
+.pager .off{opacity:.45}

@@ -34,6 +34,7 @@ PHP 8 + MariaDB/MySQL (PDO), Bootstrap 5 (self-hosted), Python 3 + scikit-learn 
 1. Copy this folder to `C:\xampp\htdocs\spendwise` and start **Apache** and **MySQL** in the XAMPP control panel.
 2. Create the database: open phpMyAdmin → **Import** → choose `database/install.sql`.
    (Or: `C:\xampp\mysql\bin\mysql.exe -u root < database\install.sql`)
+   Upgrading an existing database? Run the files in `database/migrations/` once each, in order (`001_ai_chat.sql`, then `002_schema_in_install_sql.sql`). The app no longer creates or alters tables while serving pages, so its database user only needs ordinary SELECT, INSERT, UPDATE and DELETE rights.
 3. Create the first administrator (no default login exists):
    `C:\xampp\php\php.exe database\create_admin.php`
 4. Open <http://localhost/spendwise/> and log in with that admin account.
@@ -47,16 +48,19 @@ python ml/training/train_category.py        # only needed if ml/models is missin
 
 Double-click `ml/start_ml_service.bat` to start the fast prediction service (replies in milliseconds). If it is not running the app starts Python per request instead, which takes a few seconds. The admin page **ML monitoring** shows whether the service is running and has a button to test the engine.
 
-If Python is not on the PATH, set `ML_PYTHON` in `includes/ml.php` to the full path of `python.exe`. The saved model was built with scikit-learn 1.9; if it fails to load on another version, run the training script again.
+If Python is not on the PATH, set the environment variable `SPENDWISE_PYTHON` to the full path of `python.exe` (or add `const ML_PYTHON = 'C:/Python312/python.exe';` to `config/app.php`). The saved model was built with scikit-learn 1.9; if it fails to load on another version, run the training script again.
+
+The model file is checked against the SHA-256 stored in `ml/models/model_info.json` every time it is loaded, and a mismatch is refused (a `.joblib` file is a pickle, which can run code when loaded). Training writes the hash for you. If you copy a model in by hand, run `python ml/model_integrity.py stamp` to record its hash. When the service is not running, the app starts it by itself (Windows, Linux and macOS).
 
 ## Configuration
 
 | Setting | Where | Default |
 |---|---|---|
-| Database host / name / user / password | environment variables `SPENDWISE_DB_HOST`, `SPENDWISE_DB_NAME`, `SPENDWISE_DB_USER`, `SPENDWISE_DB_PASS` (read by `config/db.php`) | `localhost` / `spendwise` / `root` / empty (XAMPP) |
-| URL path of the app | `BASE_URL` in `includes/auth_check.php` and the `ErrorDocument` lines in `.htaccess` | `/spendwise` |
+| Database host / name / user / password | environment variables `SPENDWISE_DB_HOST`, `SPENDWISE_DB_NAME`, `SPENDWISE_DB_USER`, `SPENDWISE_DB_PASS` (read by `config/db.php`). `root` with no password is accepted only for visitors on the same computer; anyone else gets "unavailable" until a real database user is set | `localhost` / `spendwise` / `root` / empty (XAMPP) |
+| URL path of the app | worked out automatically from the folder name (override with the environment variable `SPENDWISE_BASE_URL`); only the `ErrorDocument` lines in `.htaccess` still name the path | `/spendwise` |
 | Show PHP errors while developing | environment variable `SPENDWISE_DEBUG=1` | off (errors are logged, never shown) |
 | Password-reset code by e-mail (Gmail) | copy `config/mail.example.php` to `config/mail.local.php` and fill it in (needs a Google App Password); check it with `php tests\send_test_mail.php` | not configured |
+| AI chat assistant "Ask SpendWise" (Groq, free key from console.groq.com) | copy `config/ai.example.php` to `config/ai.local.php` and paste the key; on an existing database run `database/migrations/001_ai_chat.sql` once; switch it on or off in Admin → Settings | not configured |
 | Support e-mail shown in the legal pages | `CONTACT_EMAIL` in `config/app.php` | placeholder, **replace it** |
 | Alert threshold, registrations open | Admin → Settings | 80%, open |
 

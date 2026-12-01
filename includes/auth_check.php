@@ -1,5 +1,22 @@
 <?php
-define('BASE_URL', '/spendwise');
+/* URL path of the app (e.g. /spendwise). Worked out from where this folder sits under the web root, so renaming the folder
+ * or installing at the site root needs no code change. To force a value, set the environment variable SPENDWISE_BASE_URL
+ * (use an empty value for the site root). The ErrorDocument lines in .htaccess are the only other place that names the path. */
+function spendwise_base_url() {
+    $env = getenv('SPENDWISE_BASE_URL');
+    if ($env !== false) return rtrim($env, '/');
+    $norm = fn($p) => strtolower(rtrim(str_replace('\\', '/', (string)$p), '/'));
+    $docroot = (string)($_SERVER['DOCUMENT_ROOT'] ?? '');
+    $root = $docroot === '' ? '' : $norm(realpath($docroot) ?: '');   // realpath('') would mean "current folder"
+    $dir  = $norm(realpath(__DIR__ . '/..') ?: '');
+    if ($root !== '' && $dir === $root) return '';
+    if ($root !== '' && strpos($dir, $root . '/') === 0) {
+        // keep the folder's real capitalisation for the URL
+        return '/' . substr(str_replace('\\', '/', realpath(__DIR__ . '/..')), strlen($root) + 1);
+    }
+    return '/spendwise';
+}
+define('BASE_URL', spendwise_base_url());
 date_default_timezone_set('Asia/Dhaka');
 
 /* ---------- Production-safe error handling ----------
@@ -30,22 +47,30 @@ function csp_nonce() {
     if ($nonce === null) $nonce = bin2hex(random_bytes(16));
     return $nonce;
 }
+/* Content-Security-Policy. Everything (fonts, styles, scripts, icons) is served from this site, so nothing external is allowed.
+ * <style> blocks and scripts need the per-request nonce. style="..." attributes (progress-bar widths and similar) stay allowed.
+ * $relax_styles = true also lets unnonced <style> elements run. Only the Reports page needs that: the PDF export library
+ * (html2canvas) injects its own <style> element into a cloned frame. Call it before any output, e.g. at the top of that page. */
+function send_csp($relax_styles = false) {
+    if (headers_sent()) return;
+    $n = csp_nonce();
+    $style = $relax_styles ? "style-src 'self' 'unsafe-inline'" : "style-src 'self' 'nonce-$n'; style-src-attr 'unsafe-inline'";
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; $style; script-src 'self' 'nonce-$n'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'", true);
+}
 if (!headers_sent()) {
-    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
-    // Everything (fonts, styles, scripts, icons) is served from this site, so nothing external needs to be allowed.
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . csp_nonce() . "'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
-    if ($https) header('Strict-Transport-Security: max-age=31536000');
+    send_csp();
+    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') header('Strict-Transport-Security: max-age=31536000');
 }
 
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.gc_maxlifetime', (string)SESSION_MAX_SECONDS);
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
-    session_set_cookie_params(['path' => BASE_URL, 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
+    session_set_cookie_params(['path' => BASE_URL === '' ? '/' : BASE_URL, 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
     session_start();
 }
 
@@ -234,6 +259,21 @@ function registration_open($pdo) {
     return get_setting($pdo, 'registration_open', '1') === '1';
 }
 
+// Sends a redirect to the browser right now and lets the script keep running afterwards (e-mail sending, slow work).
+// The session is saved and released first, so the visitor's next request is not held up by it.
+function reply_then_continue($location) {
+    session_write_close();
+    ignore_user_abort(true);
+    set_time_limit(60);
+    http_response_code(302);
+    header('Location: ' . $location);
+    if (function_exists('fastcgi_finish_request')) { fastcgi_finish_request(); return; }
+    header('Connection: close');
+    header('Content-Length: 0');
+    while (ob_get_level() > 0) ob_end_flush();
+    flush();
+}
+
 // Guest-only pages (login / register): send signed-in users to their dashboard
 function redirect_if_logged_in() {
     if (isset($_SESSION['user_id'])) {
@@ -255,18 +295,7 @@ function password_policy_errors($pw) {
 }
 
 /* ---------- Admin activity log (with the IP address it came from) ---------- */
-// Call outside a transaction first: adding the column is DDL and would end an open transaction (admin/includes/bootstrap.php does this).
-function ensure_admin_log_ip($pdo) {
-    static $done = false;
-    if ($done) return;
-    if (!$pdo->query("SHOW COLUMNS FROM admin_logs LIKE 'ip'")->fetch()) {
-        $pdo->exec("ALTER TABLE admin_logs ADD COLUMN ip varchar(45) DEFAULT NULL");
-    }
-    $done = true;
-}
-
 function log_admin_event($pdo, $admin_id, $action, $description) {
-    ensure_admin_log_ip($pdo);
     $pdo->prepare('INSERT INTO admin_logs (admin_id, action, description, ip) VALUES (?,?,?,?)')
         ->execute([$admin_id, $action, $description, login_client_ip()]);
 }
@@ -276,19 +305,8 @@ const OTP_MINUTES      = 10;   // how long a code works
 const OTP_MAX_ATTEMPTS = 5;    // wrong guesses allowed per code
 const OTP_MAX_PER_HOUR = 3;    // codes that can be requested per account per hour
 
-// One row per user. Only a hash of the code is stored, so a copy of the database cannot be used to reset a password.
-function ensure_password_otps_table($pdo) {
-    static $done = false;
-    if ($done) return;
-    $pdo->exec("CREATE TABLE IF NOT EXISTS `password_otps` (
-        `user_id` int(11) NOT NULL, `otp_hash` varchar(255) NOT NULL, `expires_at` datetime NOT NULL,
-        `attempts` tinyint(3) unsigned NOT NULL DEFAULT 0, `sent_count` tinyint(3) unsigned NOT NULL DEFAULT 1,
-        `window_start` datetime NOT NULL DEFAULT current_timestamp(),
-        PRIMARY KEY (`user_id`),
-        CONSTRAINT `password_otps_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-    $done = true;
-}
+// Table: password_otps (database/install.sql). One row per user; only a hash of the code is stored, so a copy of the
+// database cannot be used to reset a password.
 
 /* ---------- Money validation ---------- */
 // Positive amount, at most 10 whole digits and 2 decimals (e.g. 250 or 1250.50). Rejects 1e5, "0x1A", " 5", etc.
@@ -299,23 +317,12 @@ function valid_money($v) {
 /* ---------- Budget alerts ---------- */
 // One row per (user, category, month, level) that has already been announced, so clearing notifications
 // or re-saving an expense never repeats an alert. Level 1 = warning, 2 = budget exceeded.
-function ensure_budget_alert_table($pdo) {
-    static $done = false;
-    if ($done) return;
-    $pdo->exec("CREATE TABLE IF NOT EXISTS `budget_alert_log` (
-        `user_id` int(11) NOT NULL, `category_id` int(11) NOT NULL, `year` smallint(6) NOT NULL, `month` tinyint(4) NOT NULL,
-        `level` tinyint(4) NOT NULL, `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-        PRIMARY KEY (`user_id`,`category_id`,`year`,`month`,`level`),
-        CONSTRAINT `budget_alert_log_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-    $done = true;
-}
+// Table: budget_alert_log (database/install.sql).
 
 // Re-evaluates one category/month. Call it after anything that changes spending or the limit
 // (add, edit - for both the old and new category/date - delete, budget save/delete).
 // Only the highest level reached is announced, and a level that is no longer reached can fire again later.
 function check_budget_alerts($pdo, $uid, $category_id, $date) {
-    ensure_budget_alert_table($pdo);
     $m = (int)date('n', strtotime($date));
     $y = (int)date('Y', strtotime($date));
     $start = sprintf('%04d-%02d-01', $y, $m);
