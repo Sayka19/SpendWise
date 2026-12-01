@@ -102,3 +102,36 @@
 .public-footer a:hover { color: #fff; }
 .public-footer .brand-link .brand-text { font-size: 1.3rem; }
 .public-footer li { margin-bottom: .35rem; }
+
+/* Home page: typing demo in the hero preview, and the privacy-policy link */
+.typing-demo {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.6rem;
+  background: #f1f5f4; border: 1px solid #dbe7e2; border-radius: .8rem; padding: .55rem .8rem; font-size: .9rem;
+}
+.typing-demo i { color: #047857; }
+.demo-caret { width: 2px; height: 1.1em; background: #047857; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+#demoSuggestion.pop { display: inline-block; animation: popin .3s ease; }
+@keyframes popin { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hero-points a { color: inherit; text-decoration: none; }
+.hero-points a:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .demo-caret, .float-chip, #demoSuggestion.pop { animation: none; } }
+
+/* Home page: small illustrated screens under each "How it works" step */
+.mini-screen {
+  background: #fff; border: 1px solid #e1ece7; border-radius: 1rem; padding: 1rem;
+  box-shadow: 0 10px 24px rgba(11,93,63,.10); text-align: left; max-width: 290px; margin: 1.25rem auto 0; font-size: .85rem;
+}
+.ms-field { margin-bottom: .6rem; }
+.ms-label { display: block; color: #5f716a; font-size: .72rem; margin-bottom: .2rem; }
+.ms-input { display: block; border: 1px solid #d5e3dd; border-radius: .5rem; background: #f8fbfa; padding: .3rem .55rem; line-height: 1.2rem; color: #34413c; }
+.ms-button { background: #0b7a56; color: #fff; text-align: center; border-radius: .5rem; padding: .4rem; font-weight: 600; margin-top: .6rem; }
+.ms-row { display: flex; align-items: center; gap: .5rem; background: #f1f5f4; border-radius: .6rem; padding: .5rem .7rem; margin-bottom: .5rem; }
+.ms-row i { color: #047857; }
+.ms-suggest { background: #d1fae5; }
+.ms-amount { justify-content: space-between; }
+.ms-bars { display: flex; align-items: flex-end; gap: .35rem; height: 70px; margin-bottom: .8rem; }
+.ms-bars span { flex: 1; background: #10b981; border-radius: .3rem .3rem 0 0; }
+.ms-bars span.red { background: #dc3545; }
+.step-link { color: #047857; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.step-link:hover { text-decoration: underline; }

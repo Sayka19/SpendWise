@@ -67,7 +67,7 @@ $groups = [
     </div>
 
     <!-- AI section -->
-    <div class="card border-0 shadow-sm mt-5" style="border-radius:1rem">
+    <div class="card border-0 shadow-sm mt-5" style="border-radius:1rem" id="ai">
       <div class="card-body p-4 p-md-5">
         <div class="text-center mb-4">
           <span class="badge text-bg-success mb-2"><i class="bi bi-stars"></i> Intelligent features</span>

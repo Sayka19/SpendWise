@@ -23,14 +23,14 @@ require 'includes/public_header.php';
         <div class="hero-points">
           <span><i class="bi bi-check-circle-fill"></i>Free to use</span>
           <span><i class="bi bi-check-circle-fill"></i>Amounts in ৳ BDT</span>
-          <span><i class="bi bi-check-circle-fill"></i>Your records stay private</span>
+          <span><i class="bi bi-check-circle-fill"></i><a href="<?= BASE_URL ?>/privacy.php">Your records stay private</a></span>
         </div>
       </div>
 
       <div class="col-lg-6">
-        <div class="mock-wrap">
+        <div class="mock-wrap" aria-hidden="true">
           <div class="float-chip chip-1">
-            <i class="bi bi-stars text-success me-1"></i> AI suggested: <strong>Transport</strong>
+            <i class="bi bi-stars text-success me-1"></i> AI suggested: <strong id="demoSuggestion">Transport</strong>
           </div>
           <div class="mock-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -42,6 +42,7 @@ require 'includes/public_header.php';
               <div class="col-4"><div class="mini"><div class="small text-muted">Expenses</div><div class="fw-semibold text-danger">৳ 24,300</div></div></div>
               <div class="col-4"><div class="mini"><div class="small text-muted">Balance</div><div class="fw-semibold">৳ 44,200</div></div></div>
             </div>
+            <div class="typing-demo mb-3"><i class="bi bi-receipt"></i><span id="demoText">uber ride to office</span><span class="demo-caret"></span></div>
             <div class="small d-flex justify-content-between"><span>Food budget</span><span class="text-warning fw-semibold">82%</span></div>
             <div class="progress mb-3" style="height:8px"><div class="progress-bar bg-warning" style="width:82%"></div></div>
             <div class="small d-flex justify-content-between"><span>Emergency fund</span><span class="text-success fw-semibold">45%</span></div>
@@ -64,10 +65,10 @@ require 'includes/public_header.php';
   <div class="container">
     <div class="stats-box">
       <div class="row text-center g-3">
-        <div class="col-6 col-md-3"><div class="stat-num">6+</div><div class="small text-muted">Finance tools</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">3</div><div class="small text-muted">AI features</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">৳</div><div class="small text-muted">Built for BDT</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">EN + বাংলা</div><div class="small text-muted">Understands both</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">80% + 100%</div><div class="small text-muted">Budget alerts before you overspend</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">Forecast</div><div class="small text-muted">Next-month spending estimate</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">৳ BDT</div><div class="small text-muted">Built for Bangladeshi Taka</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">বাংলা</div><div class="small text-muted">Understands Bangla descriptions</div></div>
       </div>
     </div>
   </div>
@@ -90,9 +91,11 @@ require 'includes/public_header.php';
         ['bi-bullseye',   'Savings Goals',      'Set a target and a deadline, add money over time and watch your progress.'],
         ['bi-graph-up',   'Reports and Charts', 'See clear dashboards and weekly or monthly reports of your finances.'],
         ['bi-stars',      'AI Insights',        'Automatic category suggestions, monthly spending prediction and smart tips.'],
+        ['bi-chat-dots',  'Ask SpendWise',      'Ask questions about your own money in English or Bangla. The assistant can read your figures but never change them.'],
+        ['bi-shield-lock','Secure Account',     'Strong password rules, hashed passwords, sign-in lockouts and password reset by e-mailed code.'],
       ];
       foreach ($features as $f): ?>
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-3">
           <div class="card feature-card h-100">
             <div class="card-body p-4">
               <div class="feature-icon mb-3"><i class="bi <?= $f[0] ?>"></i></div>
@@ -121,17 +124,70 @@ require 'includes/public_header.php';
         <div class="step-number">1</div>
         <h5>Create your account</h5>
         <p class="text-muted">Register with your email. It takes less than a minute.</p>
+        <div class="mini-screen" aria-hidden="true">
+          <div class="ms-field"><span class="ms-label">Full name</span><span class="ms-input">Anaya</span></div>
+          <div class="ms-field"><span class="ms-label">Email</span><span class="ms-input">anaya@gmail.com</span></div>
+          <div class="ms-field"><span class="ms-label">Password</span><span class="ms-input">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+          <div class="ms-button">Create account</div>
+        </div>
       </div>
       <div class="col-md-4">
         <div class="step-number">2</div>
         <h5>Add your money activity</h5>
-        <p class="text-muted">Record income and expenses. The AI suggests the category for you.</p>
+        <p class="text-muted">Record income and expenses. The AI suggests the category for you. <a href="<?= BASE_URL ?>/features.php#ai" class="step-link">See how it works</a></p>
+        <div class="mini-screen" aria-hidden="true">
+          <div class="ms-row"><i class="bi bi-receipt"></i><span>uber ride to office</span></div>
+          <div class="ms-row ms-suggest"><i class="bi bi-stars"></i><span>Suggested: <strong>Transport</strong></span></div>
+          <div class="ms-row ms-amount"><span>Amount</span><strong>&#2547; 250</strong></div>
+          <div class="ms-button">Save expense</div>
+        </div>
       </div>
       <div class="col-md-4">
         <div class="step-number">3</div>
         <h5>Understand and improve</h5>
         <p class="text-muted">Check your dashboard, stay within budget and reach your goals.</p>
+        <div class="mini-screen" aria-hidden="true">
+          <div class="ms-bars"><span style="height:78%"></span><span class="red" style="height:46%"></span><span style="height:90%"></span><span class="red" style="height:52%"></span><span style="height:82%"></span><span class="red" style="height:40%"></span></div>
+          <div class="small d-flex justify-content-between"><span>Food budget</span><span class="text-warning fw-semibold">82%</span></div>
+          <div class="progress mb-2" style="height:6px"><div class="progress-bar bg-warning" style="width:82%"></div></div>
+          <div class="small d-flex justify-content-between"><span>Emergency fund</span><span class="text-success fw-semibold">45%</span></div>
+          <div class="progress" style="height:6px"><div class="progress-bar bg-success" style="width:45%"></div></div>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-kicker mb-2">Privacy</div>
+      <h2 class="section-title">Your money data stays yours</h2>
+      <p class="text-muted">Finance is personal. SpendWise is built so that you stay in control.</p>
+    </div>
+    <div class="row g-4">
+      <?php
+      $privacy = [
+        ['bi-hdd-network', 'Runs on your own server', 'SpendWise is installed on a server you control, so your records are not kept by a third-party finance company.'],
+        ['bi-eye-slash',   'Admins cannot see your records', 'Administrators can manage accounts and see usage counts, but the system gives them no way to open your income, expenses or budgets.'],
+        ['bi-download',    'Download or delete any time', 'Export everything as a file, or permanently delete your account and all of its data whenever you like.'],
+      ];
+      foreach ($privacy as $p): ?>
+        <div class="col-md-4">
+          <div class="card feature-card h-100">
+            <div class="card-body p-4">
+              <div class="feature-icon mb-3"><i class="bi <?= $p[0] ?>"></i></div>
+              <h5><?= $p[1] ?></h5>
+              <p class="text-muted mb-0"><?= $p[2] ?></p>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <p class="text-center text-muted small mt-4 mb-2">AI suggestions and forecasts are calculated on the server. The optional chat assistant sends small summaries to an outside AI service only after you agree.</p>
+    <div class="text-center">
+      <a href="<?= BASE_URL ?>/privacy.php" class="btn btn-outline-success">Read the Privacy Policy <i class="bi bi-arrow-right"></i></a>
     </div>
   </div>
 </section>
@@ -146,4 +202,5 @@ require 'includes/public_header.php';
 </section>
 <?php endif; ?>
 
+<script src="<?= asset_url('js/home.js') ?>"></script>
 <?php require 'includes/public_footer.php'; ?>
